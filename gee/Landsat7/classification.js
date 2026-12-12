@@ -93,8 +93,8 @@ var BANDS_ALIAS = ['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7'];
 //     Radiometric saturation flag also applied (QA_RADSAT)
 function maskCloudsL7(img) {
   var qa     = img.select('QA_PIXEL');
-  var cloud  = qa.bitwiseAnd(1 << 5).eq(0);
-  var shadow = qa.bitwiseAnd(1 << 3).eq(0);
+  var cloud  = qa.bitwiseAnd(1 << 3).eq(0);
+  var shadow = qa.bitwiseAnd(1 << 4).eq(0);
   var noSat  = img.select('QA_RADSAT').eq(0);
   return img.updateMask(cloud.and(shadow).and(noSat));
 }
