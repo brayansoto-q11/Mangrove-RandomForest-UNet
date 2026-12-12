@@ -112,8 +112,8 @@ var BANDS_TM = ['SR_B1', 'SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B7'];
 function maskCloudsL5(img) {
   var qa = img.select('QA_PIXEL');
   return img.updateMask(
-    qa.bitwiseAnd(1 << 3).eq(0)          // no cloud shadow
-      .and(qa.bitwiseAnd(1 << 5).eq(0))  // no cloud
+    qa.bitwiseAnd(1 << 3).eq(0)          // no cloud
+      .and(qa.bitwiseAnd(1 << 4).eq(0))  // no cloud shadow
   );
 }
 
