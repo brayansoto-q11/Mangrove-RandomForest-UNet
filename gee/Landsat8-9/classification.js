@@ -53,7 +53,7 @@ function maskClouds(img) {
   var qa = img.select('QA_PIXEL');
   return img.updateMask(
     qa.bitwiseAnd(1 << 3).eq(0)
-      .and(qa.bitwiseAnd(1 << 5).eq(0))
+      .and(qa.bitwiseAnd(1 << 4).eq(0))
   );
 }
 
