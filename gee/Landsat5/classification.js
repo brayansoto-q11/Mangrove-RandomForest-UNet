@@ -219,7 +219,7 @@ var compositeBase = ee.Image(
 // Index selection rationale per target class:
 // ─────────────────────────────────────────────────────────────
 // MANGROVE:      NDVI, EVI (dense evergreen canopy),
-//                CMRI (mangrove-specific; Jia et al. 2021),
+//                CMRI (mangrove-specific; Gupta et al. 2018),
 //                NDMI / LSWI (high foliar water content)
 //
 // WATER BODIES:  AWEI_sh (turbid and shaded water; Feyisa et al. 2014),
@@ -268,7 +268,7 @@ var NDMI = compositeBase.normalizedDifference(['SR_B4', 'SR_B5']).rename('NDMI')
 var LSWI = compositeBase.normalizedDifference(['SR_B4', 'SR_B7']).rename('LSWI');
 //                                              NIR       SWIR2 (TM)
 
-// CMRI · Jia et al. 2021 — mangrove-specific index
+// CMRI 
 // CMRI = NDVI − NDWI; positive over mangrove, negative over mudflat
 var NDWI_tmp = compositeBase.normalizedDifference(['SR_B2', 'SR_B4']);
 var CMRI = NDVI.subtract(NDWI_tmp).rename('CMRI');
@@ -466,7 +466,7 @@ var trainingPolygons = mangrove
 //
 // All pixels from the same polygon are assigned exclusively to
 // train OR test, preventing spatial autocorrelation leakage.
-// Reference: Karasiak et al. (2022), Remote Sensing of Environment
+// Reference: Karasiak et al. (2022).
 // ============================================================
 var polygonsWithRandom = trainingPolygons.randomColumn('random_poly', 42);
 
